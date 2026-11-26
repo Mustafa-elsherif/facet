@@ -1,4 +1,5 @@
 import { FacetEngine, CUT, COLOR, CLARITY } from "./model.js";
+import { initAssistant } from "./assistant.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
@@ -32,6 +33,7 @@ async function boot() {
   initDeals();
   initSearch();
   renderModelSection();
+  initAssistant({ engine, meta, stones, residStd, baseline });
 }
 
 /* ---------- theme ---------- */
@@ -142,7 +144,7 @@ function renderDeals() {
     .slice(0, 12);
   const body = $("#deals-body"); body.innerHTML = "";
   if (!rows.length) {
-    body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--ink-faint);padding:28px">No stones match these filters.</td></tr>`;
+    body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--ink-faint);padding:28px">Nothing matches these filters yet. Widen the budget or carat to see more.</td></tr>`;
     return;
   }
   rows.forEach((s) => {
@@ -232,7 +234,7 @@ function similarStones(d, k) {
 /* ---------- card rendering ---------- */
 function renderCards(rows, sel) {
   const wrap = $(sel); wrap.innerHTML = "";
-  if (!rows.length) { wrap.innerHTML = `<p style="color:var(--ink-faint)">No stones found. Try a wider budget.</p>`; return; }
+  if (!rows.length) { wrap.innerHTML = `<p style="color:var(--ink-faint)">No stones match that yet. Try a wider budget or fewer filters.</p>`; return; }
   rows.forEach((s) => {
     const saving = s.predicted - s.price;
     const card = document.createElement("article");

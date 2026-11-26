@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Facet — Diamond Price Intelligence</title>
-  <meta name="description" content="Facet values diamonds with a calibrated gradient-boosting model, explains every estimate, and surfaces under-priced stones in real time." />
+  <meta name="description" content="Facet estimates a fair price for any diamond, shows the reasoning behind the number, and points out stones listed for less than they are worth." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -48,9 +48,9 @@
       <div class="hero-copy">
         <p class="eyebrow">Diamond price intelligence</p>
         <h1>Know what a stone is <em>actually</em> worth.</h1>
-        <p class="lede">Facet values any diamond from its grading attributes, shows the reasoning
-          behind the number, and flags the market's most under-priced stones — all powered by a
-          calibrated model trained on <span id="n-total">53,000+</span> graded diamonds.</p>
+        <p class="lede">Set a diamond's grade and Facet estimates its fair price, shows why, and points
+          you to the stones selling for less than they should. The model learned from
+          <span id="n-total">53,000+</span> graded diamonds.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#appraise">Appraise a diamond</a>
           <a class="btn btn-ghost" href="#deals">See today's best value</a>
@@ -70,8 +70,8 @@
       <div class="band-head">
         <span class="section-no">01</span>
         <h2>The Appraisal</h2>
-        <p>Set the four C's and proportions. The estimate updates instantly, with an honest range
-          and the drivers behind it.</p>
+        <p>Set the four Cs and the proportions. The estimate updates as you go, with a likely range
+          and the attributes moving the number.</p>
       </div>
       <div class="appraise-grid">
         <form class="controls" id="controls" aria-label="Diamond attributes">
@@ -121,8 +121,8 @@
       <div class="band-head">
         <span class="section-no">02</span>
         <h2>The Deal Finder</h2>
-        <p>Every stone below is priced under what the model expects it to cost. The
-          <em>value index</em> is listed price ÷ modelled price — lower is a better deal.</p>
+        <p>Every stone here is listed for less than the model thinks it is worth. The
+          <em>value index</em> is listed price divided by modelled price, so a lower number is a better deal.</p>
       </div>
       <div class="deal-controls">
         <label>Max price
@@ -162,8 +162,8 @@
       <div class="band-head">
         <span class="section-no">03</span>
         <h2>Discover</h2>
-        <p>Search the catalogue in plain English, or let Facet surface stones similar to your
-          appraisal.</p>
+        <p>Search the catalogue in plain language, or find stones close to the one you just
+          appraised.</p>
       </div>
       <form class="search" id="search" role="search">
         <input id="q" type="text" autocomplete="off"
@@ -179,8 +179,8 @@
       <div class="band-head">
         <span class="section-no">04</span>
         <h2>The Model, in the open</h2>
-        <p>Facet runs the exact production model — a gradient-boosted ensemble on log-price —
-          directly in your browser. No black box, no round-trip.</p>
+        <p>Facet runs the production model in your browser. The same gradient-boosted trees behind
+          the API score every estimate here, so the numbers match and nothing is hidden.</p>
       </div>
       <div class="model-grid">
         <article class="panel">
@@ -216,6 +216,59 @@
     </div>
     <p>Diamond price intelligence · model and API open-source · estimates are guidance, not an appraisal certificate.</p>
   </footer>
+
+  <!-- ASSISTANT -->
+  <button class="fa-launch" id="fa-launch" type="button" aria-expanded="false" aria-controls="fa-panel"
+          aria-label="Open the Facet assistant">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none"
+         stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" />
+      <path d="M8.5 11h7M8.5 14h4" />
+    </svg>
+    <span>Ask Facet</span>
+  </button>
+
+  <section class="fa-panel" id="fa-panel" role="dialog" aria-modal="false" aria-label="Facet assistant" hidden>
+    <header class="fa-head">
+      <div class="fa-title">
+        <span class="fa-dot"></span>
+        <span>Facet Assistant</span>
+        <span class="fa-mode" id="fa-mode">Offline</span>
+      </div>
+      <div class="fa-head-actions">
+        <button class="fa-icon" id="fa-key-btn" type="button" aria-pressed="false"
+                title="Connect a Gemini API key for replies in any language" aria-label="Connect a Gemini API key">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none"
+               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="15" r="4" /><path d="M10.9 12.1 20 3M17 6l2 2M14 9l1.5 1.5" />
+          </svg>
+        </button>
+        <button class="fa-icon" id="fa-close" type="button" aria-label="Close assistant">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="fa-key-row" id="fa-key-row" hidden>
+      <label for="fa-key-input">Gemini API key. Stored only in this browser and used for replies in your language.</label>
+      <div class="fa-key-input-wrap">
+        <input id="fa-key-input" type="password" autocomplete="off" placeholder="Paste key, or leave blank for offline" />
+        <button class="btn btn-small" id="fa-key-save" type="button">Save</button>
+      </div>
+    </div>
+
+    <div class="fa-log" id="fa-log" aria-live="polite"></div>
+
+    <form class="fa-form" id="fa-form">
+      <input id="fa-input" type="text" autocomplete="off" placeholder="Ask about a value, a driver, or a deal…"
+             aria-label="Message the Facet assistant" />
+      <button class="fa-send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+      </button>
+    </form>
+  </section>
 
   <script type="module" src="assets/app.js"></script>
 </body>

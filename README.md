@@ -6,8 +6,8 @@
 
 ### Diamond Price Intelligence
 
-Value any diamond from its grading attributes, understand *why*, and find the market's
-most under-priced stones — powered by a calibrated gradient-boosting model.
+Estimate a fair price for any diamond, see why, and find the stones listed for less than
+they are worth. Built on a gradient-boosting model trained on 53,771 graded diamonds.
 
 [**Live app →**](https://mustafa-elsherif.github.io/facet/) · [Model notebook](notebooks/diamonds_analysis.ipynb) · [API](#rest-api)
 
@@ -29,8 +29,9 @@ most under-priced stones — powered by a calibrated gradient-boosting model.
 | **Deal finder** | Scores listed stones against their modelled worth and ranks them by *value index* (listed ÷ modelled). |
 | **Plain-English search** | "1 carat ideal cut under $6,000 best value" is parsed into filters and sorted by value. |
 | **Similar stones** | Nearest-neighbour discovery over the catalogue from any appraisal. |
+| **Assistant** | A grounded chat that answers questions on valuations, price drivers and deals using the live model and catalogue. It detects the visitor's language and replies in it; add a Gemini API key for full multilingual conversation, or stay on the offline grounded answers. |
 
-The web app runs the **exact production model client-side** — the trained XGBoost trees are
+The web app runs the **exact production model client-side**. The trained XGBoost trees are
 exported to the browser, so the live demo needs no server and gives the same numbers as the API.
 
 ---
@@ -47,7 +48,7 @@ GIA quality scale. Benchmarked honestly against a standardized Ridge baseline an
 
 Training is offline and one-shot: [`ml/train.py`](ml/train.py) serializes the model, metrics,
 SHAP importance and the browser bundle into `backend/artifacts/` and `docs/data/`. The API and the
-web app only ever **load** artifacts — nobody waits for training. The full CRISP-DM analysis lives
+web app only ever **load** artifacts, so nobody waits for training. The full CRISP-DM analysis lives
 in [`notebooks/diamonds_analysis.ipynb`](notebooks/diamonds_analysis.ipynb) and matches the shipped model exactly.
 
 ---
@@ -74,7 +75,7 @@ facet/
 
 ## Run it locally
 
-**Train (optional — artifacts are committed):**
+**Train (optional, artifacts are committed):**
 ```bash
 pip install -r requirements.txt
 python ml/train.py
