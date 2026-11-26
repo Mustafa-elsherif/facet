@@ -258,14 +258,12 @@ select { font-family: var(--sans); font-size: 0.95rem; color: var(--ink); backgr
 .fa-icon:hover { color: var(--ink); border-color: var(--line-strong); }
 .fa-icon[aria-pressed="true"] { color: var(--emerald); border-color: var(--champagne); }
 
-.fa-key-row { padding: 12px 16px; border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--champagne) 4%, transparent); display: grid; gap: 8px; }
-.fa-key-row label { font-size: 0.76rem; color: var(--ink-faint); line-height: 1.4; }
-.fa-key-input-wrap { display: flex; gap: 8px; }
-.fa-key-input-wrap input { flex: 1; font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line-strong); padding: 9px 11px; border-radius: 2px; }
-.fa-key-input-wrap input:focus { outline: 2px solid var(--emerald); outline-offset: 1px; border-color: transparent; }
-.fa-key-row .btn-small { margin-top: 0; }
+.fa-choices { display: flex; flex-wrap: wrap; gap: 7px; align-self: flex-start; max-width: 92%; margin-top: -4px; }
+.fa-choice { font-family: var(--sans); font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
+  background: var(--surface); border: 1px solid var(--line-strong); padding: 7px 12px; border-radius: 999px;
+  cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.fa-choice:hover { border-color: var(--champagne); color: var(--ink); }
+.fa-choice:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
 
 .fa-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .fa-msg { max-width: 86%; font-size: 0.92rem; line-height: 1.5; padding: 11px 14px; border-radius: 12px; }

@@ -80,3 +80,18 @@ class SearchResponse(BaseModel):
     parsed: dict
     count: int
     stones: list[Stone]
+
+
+class ChatTurn(BaseModel):
+    role: str
+    text: str
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=1000)
+    history: list[ChatTurn] = Field(default_factory=list)
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    source: str  # "gemini" or "offline"

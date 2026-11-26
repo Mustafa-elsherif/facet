@@ -56,6 +56,26 @@ later choose to swap in server-side scoring.
 
 ---
 
+### Optional: multilingual assistant (Gemini, backend-only)
+The web app's assistant runs fully offline in the browser by default and needs nothing. To add
+free-form multilingual replies, deploy the API with a **server-side** key — never in the browser:
+
+```bash
+docker run -p 8000:8000 -e GEMINI_API_KEY=your_key facet-api
+```
+
+`POST /chat` then uses it; with no key set the endpoint simply reports that the offline engine
+should answer. To point the live web app at that API, set a global before the app script loads:
+
+```html
+<script>window.FACET_API_BASE = "https://your-api-host";</script>
+```
+
+Leaving it unset (the default on GitHub Pages) keeps the assistant 100% offline, with no key UI.
+
+---
+
 ## Notes
-- No secrets are required or stored in this project; nothing sensitive is committed.
+- No secrets are required or stored in this project; nothing sensitive is committed. The optional
+  `GEMINI_API_KEY` is read only from the server environment and is never sent to the browser.
 - Re-training is optional: run `python ml/train.py` to regenerate every artifact and the browser bundle.

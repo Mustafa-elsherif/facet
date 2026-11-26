@@ -66,3 +66,15 @@ def test_search_parses_nl():
     assert r["parsed"].get("cut") == "Ideal"
     assert r["parsed"].get("max_price") == 7000
     assert all(s["price"] <= 7000 for s in r["stones"])
+
+
+def test_chat_offline_without_key():
+    r = client.post("/chat", json={"message": "what drives price", "history": []})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] in ("offline", "gemini")
+    assert body["reply"]
+
+
+def test_chat_rejects_empty_message():
+    assert client.post("/chat", json={"message": "", "history": []}).status_code == 422

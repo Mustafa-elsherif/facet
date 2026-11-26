@@ -29,7 +29,7 @@ they are worth. Built on a gradient-boosting model trained on 53,771 graded diam
 | **Deal finder** | Scores listed stones against their modelled worth and ranks them by *value index* (listed ÷ modelled). |
 | **Plain-English search** | "1 carat ideal cut under $6,000 best value" is parsed into filters and sorted by value. |
 | **Similar stones** | Nearest-neighbour discovery over the catalogue from any appraisal. |
-| **Assistant** | A grounded chat that answers questions on valuations, price drivers and deals using the live model and catalogue. It detects the visitor's language and replies in it; add a Gemini API key for full multilingual conversation, or stay on the offline grounded answers. |
+| **Assistant** | A grounded chat that answers questions on valuations, price drivers and deals using the live model and catalogue — interpreting short or casual input (even a bare budget like "6000") and offering quick-choice buttons so you're never stuck. It runs fully offline in the browser by default; when the API is deployed with a `GEMINI_API_KEY` server environment variable, it can also reply in the visitor's own language. No key is ever handled in the browser. |
 
 The web app runs the **exact production model client-side**. The trained XGBoost trees are
 exported to the browser, so the live demo needs no server and gives the same numbers as the API.
