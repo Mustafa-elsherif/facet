@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/assets/logo.svg" alt="Facet" width="92" />
+<img src="docs/assets/logo.svg" alt="Facet" width="92" />
 
 # Facet
 
@@ -46,7 +46,7 @@ GIA quality scale. Benchmarked honestly against a standardized Ridge baseline an
 | **XGBoost (shipped)** | **0.9832** | **$259** | **$512** | **6.2%** |
 
 Training is offline and one-shot: [`ml/train.py`](ml/train.py) serializes the model, metrics,
-SHAP importance and the browser bundle into `backend/artifacts/` and `web/data/`. The API and the
+SHAP importance and the browser bundle into `backend/artifacts/` and `docs/data/`. The API and the
 web app only ever **load** artifacts — nobody waits for training. The full CRISP-DM analysis lives
 in [`notebooks/diamonds_analysis.ipynb`](notebooks/diamonds_analysis.ipynb) and matches the shipped model exactly.
 
@@ -62,7 +62,7 @@ facet/
 │   ├── artifacts/           # serialized model, metrics, metadata, SHAP
 │   ├── tests/               # pytest API suite
 │   └── Dockerfile
-├── web/                     # static editorial dashboard (GitHub Pages)
+├── docs/                    # static editorial dashboard (served by GitHub Pages)
 │   ├── index.html
 │   ├── assets/              # styles.css, app.js, model.js (in-browser scorer)
 │   └── data/                # model trees + scored sample (exported)
@@ -89,7 +89,7 @@ cd backend && uvicorn app.main:app --reload
 
 **Web app:**
 ```bash
-cd web && python -m http.server 8080   # http://localhost:8080
+cd docs && python -m http.server 8080   # http://localhost:8080
 ```
 
 **Tests:**
@@ -122,8 +122,7 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" \
 
 ## Deployment
 
-The web app deploys to **GitHub Pages** automatically via
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml). The API is containerized
+The web app is served by **GitHub Pages** from the `docs/` folder on `main`. The API is containerized
 ([`backend/Dockerfile`](backend/Dockerfile)) and deploy-ready. See
 [DEPLOYMENT.md](DEPLOYMENT.md) for the one remaining host step.
 

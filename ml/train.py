@@ -36,7 +36,7 @@ from xgboost import XGBRegressor
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "diamonds.csv"
 ART = ROOT / "backend" / "artifacts"
-WEBDATA = ROOT / "web" / "data"
+WEBDATA = ROOT / "docs" / "data"
 ART.mkdir(parents=True, exist_ok=True)
 WEBDATA.mkdir(parents=True, exist_ok=True)
 

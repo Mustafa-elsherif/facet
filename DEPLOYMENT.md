@@ -5,21 +5,20 @@ in-browser) and the **containerized API** (for programmatic/integration use).
 
 ---
 
-## 1 · Web app → GitHub Pages (automated)
+## 1 · Web app → GitHub Pages
 
-The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes `web/` on every
-push to `main`. One-time repo setting:
+The entire app lives in [`docs/`](docs) as static files (a `.nojekyll` marker disables Jekyll so
+every file is served verbatim). GitHub Pages serves it directly from the branch — no build step.
 
-**Settings → Pages → Build and deployment → Source = GitHub Actions.**
+**Settings → Pages → Build and deployment → Source = "Deploy from a branch", Branch = `main` / `docs`.**
 
 (Or via CLI, once:)
 ```bash
-gh api -X POST repos/:owner/:repo/pages -f build_type=workflow 2>/dev/null || \
-gh api -X PUT  repos/:owner/:repo/pages -f build_type=workflow
+gh api -X POST repos/:owner/:repo/pages -f 'source[branch]=main' -f 'source[path]=/docs'
 ```
 
-After the first run the app is live at `https://<owner>.github.io/facet/`. No backend is required —
-the trained model ships with the page and scores every estimate client-side.
+The app is then live at `https://<owner>.github.io/facet/`. No backend is required — the trained
+model ships with the page and scores every estimate client-side, so updating the site is just a push.
 
 ---
 
