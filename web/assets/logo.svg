@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Facet">
+  <g fill="none" stroke="#184a40" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M8 18 L24 40 L40 18 Z" />
+    <path d="M8 18 L14 8 L34 8 L40 18 Z" />
+    <path d="M8 18 H40" />
+    <path d="M14 8 L18 18 L24 40" />
+    <path d="M34 8 L30 18 L24 40" />
+    <path d="M18 18 H30" />
+  </g>
+</svg>

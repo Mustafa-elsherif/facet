@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Facet — Diamond Price Intelligence</title>
+  <meta name="description" content="Facet values diamonds with a calibrated gradient-boosting model, explains every estimate, and surfaces under-priced stones in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2315423b' stroke-width='1.5' d='M5 9h14l-7 10zM5 9l2.5-4h9L19 9M5 9h14M9.5 9 12 19M14.5 9 12 19'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#appraise">Skip to appraisal</a>
+
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Facet home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" width="34" height="34">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M8 18 L24 40 L40 18 Z" />
+          <path d="M8 18 L14 8 L34 8 L40 18 Z" />
+          <path d="M8 18 H40" />
+          <path d="M14 8 L18 18 L24 40" />
+          <path d="M34 8 L30 18 L24 40" />
+          <path d="M18 18 H30" />
+        </g>
+      </svg>
+      <span class="wordmark">Facet</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#appraise">Appraise</a>
+      <a href="#deals">Deal Finder</a>
+      <a href="#discover">Discover</a>
+      <a href="#model">The Model</a>
+    </nav>
+    <div class="masthead-right">
+      <span class="stat-chip" id="chip-r2" title="Held-out accuracy">R² —</span>
+      <button class="theme-toggle" id="theme" aria-label="Switch theme" type="button">
+        <span class="theme-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Diamond price intelligence</p>
+        <h1>Know what a stone is <em>actually</em> worth.</h1>
+        <p class="lede">Facet values any diamond from its grading attributes, shows the reasoning
+          behind the number, and flags the market's most under-priced stones — all powered by a
+          calibrated model trained on <span id="n-total">53,000+</span> graded diamonds.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#appraise">Appraise a diamond</a>
+          <a class="btn btn-ghost" href="#deals">See today's best value</a>
+        </div>
+      </div>
+      <aside class="hero-metrics" aria-label="Model performance">
+        <div class="metric"><span class="metric-k" id="m-r2">—</span><span class="metric-l">R² accuracy</span></div>
+        <div class="rule"></div>
+        <div class="metric"><span class="metric-k" id="m-mape">—</span><span class="metric-l">Typical error (MAPE)</span></div>
+        <div class="rule"></div>
+        <div class="metric"><span class="metric-k" id="m-mae">—</span><span class="metric-l">Mean abs. error</span></div>
+      </aside>
+    </section>
+
+    <!-- APPRAISAL -->
+    <section id="appraise" class="band">
+      <div class="band-head">
+        <span class="section-no">01</span>
+        <h2>The Appraisal</h2>
+        <p>Set the four C's and proportions. The estimate updates instantly, with an honest range
+          and the drivers behind it.</p>
+      </div>
+      <div class="appraise-grid">
+        <form class="controls" id="controls" aria-label="Diamond attributes">
+          <label class="field">
+            <span>Carat <strong id="v-carat">0.90</strong></span>
+            <input type="range" id="carat" min="0.2" max="3.5" step="0.01" value="0.9" />
+          </label>
+          <div class="field">
+            <span>Cut</span>
+            <div class="seg" id="cut" role="radiogroup" aria-label="Cut"></div>
+          </div>
+          <div class="field">
+            <span>Colour</span>
+            <div class="seg" id="color" role="radiogroup" aria-label="Colour"></div>
+          </div>
+          <div class="field">
+            <span>Clarity</span>
+            <div class="seg" id="clarity" role="radiogroup" aria-label="Clarity"></div>
+          </div>
+          <div class="field-row">
+            <label class="field small">
+              <span>Depth % <strong id="v-depth">61.5</strong></span>
+              <input type="range" id="depth" min="55" max="70" step="0.1" value="61.5" />
+            </label>
+            <label class="field small">
+              <span>Table % <strong id="v-table">57</strong></span>
+              <input type="range" id="table" min="50" max="68" step="0.1" value="57" />
+            </label>
+          </div>
+        </form>
+
+        <div class="verdict" aria-live="polite">
+          <p class="verdict-label">Estimated fair value</p>
+          <p class="verdict-price"><span class="cur">$</span><span id="price">—</span></p>
+          <p class="verdict-range">Likely between <strong id="range">—</strong></p>
+          <div class="drivers">
+            <p class="drivers-title">What moves this price <span class="muted">vs a typical stone</span></p>
+            <ul id="drivers" class="driver-list"></ul>
+          </div>
+          <button class="btn btn-small" id="find-similar" type="button">Find similar listed stones ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEAL FINDER -->
+    <section id="deals" class="band band-alt">
+      <div class="band-head">
+        <span class="section-no">02</span>
+        <h2>The Deal Finder</h2>
+        <p>Every stone below is priced under what the model expects it to cost. The
+          <em>value index</em> is listed price ÷ modelled price — lower is a better deal.</p>
+      </div>
+      <div class="deal-controls">
+        <label>Max price
+          <select id="d-maxprice">
+            <option value="2000">$2,000</option>
+            <option value="5000" selected>$5,000</option>
+            <option value="10000">$10,000</option>
+            <option value="100000">Any</option>
+          </select>
+        </label>
+        <label>Min carat
+          <select id="d-mincarat">
+            <option value="0" selected>Any</option>
+            <option value="0.5">0.5 ct</option>
+            <option value="1">1.0 ct</option>
+            <option value="1.5">1.5 ct</option>
+          </select>
+        </label>
+        <label>Cut
+          <select id="d-cut"><option value="">Any</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger" id="deals-table">
+          <thead>
+            <tr><th>Carat</th><th>Cut</th><th>Colour</th><th>Clarity</th>
+              <th class="num">Listed</th><th class="num">Modelled</th>
+              <th class="num">Saving</th><th class="num">Value index</th></tr>
+          </thead>
+          <tbody id="deals-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DISCOVER -->
+    <section id="discover" class="band">
+      <div class="band-head">
+        <span class="section-no">03</span>
+        <h2>Discover</h2>
+        <p>Search the catalogue in plain English, or let Facet surface stones similar to your
+          appraisal.</p>
+      </div>
+      <form class="search" id="search" role="search">
+        <input id="q" type="text" autocomplete="off"
+          placeholder="e.g. 1 carat ideal cut under $6,000 best value" aria-label="Search diamonds" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p class="parsed" id="parsed"></p>
+      <div class="card-grid" id="results"></div>
+    </section>
+
+    <!-- MODEL -->
+    <section id="model" class="band band-alt">
+      <div class="band-head">
+        <span class="section-no">04</span>
+        <h2>The Model, in the open</h2>
+        <p>Facet runs the exact production model — a gradient-boosted ensemble on log-price —
+          directly in your browser. No black box, no round-trip.</p>
+      </div>
+      <div class="model-grid">
+        <article class="panel">
+          <h3>How it scores</h3>
+          <p>A tuned XGBoost regressor predicts <code>log(price)</code> from carat, the physical
+            dimensions, and ordinal-encoded cut, colour and clarity. Training happens once offline;
+            the serialized trees ship with this page and score every estimate locally.</p>
+          <dl class="spec">
+            <div><dt>Algorithm</dt><dd id="s-algo">—</dd></div>
+            <div><dt>Held-out R²</dt><dd id="s-r2">—</dd></div>
+            <div><dt>MAPE</dt><dd id="s-mape">—</dd></div>
+            <div><dt>vs. linear baseline</dt><dd id="s-base">—</dd></div>
+          </dl>
+        </article>
+        <article class="panel">
+          <h3>What drives price globally</h3>
+          <p class="muted">Mean absolute SHAP contribution across the dataset.</p>
+          <ul class="bars" id="importance"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M8 18 L24 40 L40 18 Z" /><path d="M8 18 L14 8 L34 8 L40 18 Z" />
+          <path d="M8 18 H40" />
+        </g>
+      </svg>
+      <span>Facet</span>
+    </div>
+    <p>Diamond price intelligence · model and API open-source · estimates are guidance, not an appraisal certificate.</p>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

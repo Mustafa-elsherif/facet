@@ -1,0 +1,87 @@
+{
+  "name": "Facet diamond valuation model",
+  "target": "price_usd",
+  "transform": "log1p",
+  "features": [
+    "carat",
+    "depth",
+    "table",
+    "x",
+    "y",
+    "z",
+    "cut",
+    "color",
+    "clarity"
+  ],
+  "numeric": [
+    "carat",
+    "depth",
+    "table",
+    "x",
+    "y",
+    "z"
+  ],
+  "ordinal": {
+    "cut": [
+      "Fair",
+      "Good",
+      "Very Good",
+      "Premium",
+      "Ideal"
+    ],
+    "color": [
+      "J",
+      "I",
+      "H",
+      "G",
+      "F",
+      "E",
+      "D"
+    ],
+    "clarity": [
+      "I1",
+      "SI2",
+      "SI1",
+      "VS2",
+      "VS1",
+      "VVS2",
+      "VVS1",
+      "IF"
+    ]
+  },
+  "ranges": {
+    "carat": [
+      0.2,
+      5.01
+    ],
+    "depth": [
+      43.0,
+      79.0
+    ],
+    "table": [
+      43.0,
+      79.0
+    ],
+    "x": [
+      3.73,
+      10.74
+    ],
+    "y": [
+      3.68,
+      10.54
+    ],
+    "z": [
+      1.07,
+      6.98
+    ]
+  },
+  "n_train": 43016,
+  "n_test": 10755,
+  "n_total": 53771,
+  "reference": {
+    "median_price": 2401.0,
+    "carat_mean": 0.7975019992189099
+  },
+  "log_resid_std": 0.08925,
+  "trained_at": "2026-11-26"
+}

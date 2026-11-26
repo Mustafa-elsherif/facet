@@ -1,0 +1,38 @@
+{
+  "primary": {
+    "algorithm": "XGBoost (log-price)",
+    "r2": 0.9832,
+    "mae": 259.46,
+    "rmse": 512.21,
+    "mape": 6.23
+  },
+  "baseline": {
+    "algorithm": "Ridge (standardized)",
+    "r2": 0.9492,
+    "mae": 459.79,
+    "rmse": 889.78,
+    "mape": 11.56
+  },
+  "importance_gain": {
+    "carat": 22.49,
+    "depth": 0.06,
+    "table": 0.05,
+    "x": 8.88,
+    "y": 57.85,
+    "z": 4.94,
+    "cut": 0.4,
+    "color": 1.76,
+    "clarity": 3.36
+  },
+  "shap_global": {
+    "carat": 0.25788,
+    "depth": 0.00885,
+    "table": 0.00433,
+    "x": 0.14805,
+    "y": 0.48018,
+    "z": 0.0918,
+    "cut": 0.02046,
+    "color": 0.09814,
+    "clarity": 0.14179
+  }
+}

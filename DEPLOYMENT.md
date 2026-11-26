@@ -1,0 +1,62 @@
+# Deployment
+
+Facet has two deployable pieces: the **static web app** (fully self-contained, runs the model
+in-browser) and the **containerized API** (for programmatic/integration use).
+
+---
+
+## 1 · Web app → GitHub Pages (automated)
+
+The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes `web/` on every
+push to `main`. One-time repo setting:
+
+**Settings → Pages → Build and deployment → Source = GitHub Actions.**
+
+(Or via CLI, once:)
+```bash
+gh api -X POST repos/:owner/:repo/pages -f build_type=workflow 2>/dev/null || \
+gh api -X PUT  repos/:owner/:repo/pages -f build_type=workflow
+```
+
+After the first run the app is live at `https://<owner>.github.io/facet/`. No backend is required —
+the trained model ships with the page and scores every estimate client-side.
+
+---
+
+## 2 · API → container (one remaining host step)
+
+The image is defined in [`backend/Dockerfile`](backend/Dockerfile) and bakes in the artifacts and
+dataset, so it loads at startup and never trains on request.
+
+```bash
+# from the repo root
+docker build -t facet-api -f backend/Dockerfile .
+docker run -p 8000:8000 facet-api
+# verify
+curl localhost:8000/health        # {"status":"ok"}
+```
+
+### The one host step
+Push the image to any container host and expose port `8000`. Examples:
+
+**Fly.io**
+```bash
+fly launch --dockerfile backend/Dockerfile --internal-port 8000 --now
+```
+
+**Google Cloud Run**
+```bash
+gcloud run deploy facet-api --source . --port 8000 --allow-unauthenticated
+```
+
+**Render / Railway:** point the service at this repo, Dockerfile path `backend/Dockerfile`, port `8000`.
+
+That is the only remaining manual step — everything else (build, artifact loading, health check) is
+already wired. CORS is open, so once the API has a public URL the web app can call it directly if you
+later choose to swap in server-side scoring.
+
+---
+
+## Notes
+- No secrets are required or stored in this project; nothing sensitive is committed.
+- Re-training is optional: run `python ml/train.py` to regenerate every artifact and the browser bundle.

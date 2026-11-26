@@ -1,9 +1,12 @@
+# Training & notebook environment (ml/train.py, notebooks/).
+# The API has its own pinned deps in backend/requirements.txt.
 pandas
 numpy
-matplotlib
-seaborn
 scikit-learn
 xgboost
-plotly
-streamlit
+shap
+matplotlib
+seaborn
+joblib
 jupyter
+nbformat
