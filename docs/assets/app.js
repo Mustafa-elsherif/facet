@@ -144,17 +144,21 @@ function renderDeals() {
     .slice(0, 12);
   const body = $("#deals-body"); body.innerHTML = "";
   if (!rows.length) {
-    body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--ink-faint);padding:28px">Nothing matches these filters yet. Widen the budget or carat to see more.</td></tr>`;
+    body.innerHTML = `<tr><td colspan="8" class="empty">Nothing matches these filters yet. Widen the budget or carat to see more.</td></tr>`;
     return;
   }
   rows.forEach((s) => {
     const tr = document.createElement("tr");
     const saving = s.predicted - s.price;
     tr.innerHTML = `
-      <td>${s.carat.toFixed(2)}</td><td>${s.cut}</td><td>${s.color}</td><td>${s.clarity}</td>
-      <td class="num">${usd(s.price)}</td><td class="num">${usd(s.predicted)}</td>
-      <td class="num"><span class="badge ${saving > 0 ? "good" : "warn"}">${saving > 0 ? "+" : ""}${usd(saving)}</span></td>
-      <td class="num">${s.ratio.toFixed(2)}</td>`;
+      <td class="cell-carat" data-label="Carat">${s.carat.toFixed(2)} ct</td>
+      <td data-label="Cut">${s.cut}</td>
+      <td data-label="Colour">${s.color}</td>
+      <td data-label="Clarity">${s.clarity}</td>
+      <td class="num" data-label="Listed">${usd(s.price)}</td>
+      <td class="num" data-label="Modelled">${usd(s.predicted)}</td>
+      <td class="num" data-label="Saving"><span class="badge ${saving > 0 ? "good" : "warn"}">${saving > 0 ? "+" : ""}${usd(saving)}</span></td>
+      <td class="num" data-label="Value index">${s.ratio.toFixed(2)}</td>`;
     body.appendChild(tr);
   });
 }
@@ -256,14 +260,17 @@ function renderModelSection() {
   $("#s-r2").textContent = p.r2.toFixed(4);
   $("#s-mape").textContent = p.mape.toFixed(2) + "%";
   $("#s-base").textContent = `R² ${b.r2.toFixed(3)} → ${p.r2.toFixed(3)}`;
+  // Real mean absolute SHAP contribution per feature, straight from the shipped artifact.
   const imp = meta.shap_global && Object.keys(meta.shap_global).length ? meta.shap_global : meta.importance;
-  const entries = Object.entries(imp).sort((a, c) => c[1] - a[1]).slice(0, 7);
-  const max = Math.max(...entries.map((e) => e[1]));
+  const entries = Object.entries(imp).sort((a, c) => c[1] - a[1]);
+  const max = Math.max(...entries.map((e) => e[1]), 0);
   const list = $("#importance"); list.innerHTML = "";
   entries.forEach(([name, val]) => {
+    const pct = max > 0 ? (val / max) * 100 : 0;
     const li = document.createElement("li"); li.className = "bar";
     li.innerHTML = `<span class="bar-name">${name}</span>
-      <span class="bar-track"><span class="bar-fill" style="width:${(val / max) * 100}%"></span></span>`;
+      <span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(2)}%"></span></span>
+      <span class="bar-val" title="Mean |SHAP| on log price">${val.toFixed(3)}</span>`;
     list.appendChild(li);
   });
 }
