@@ -29,7 +29,7 @@ they are worth. Built on a gradient-boosting model trained on 53,771 graded diam
 | **Deal finder** | Scores listed stones against their modelled worth and ranks them by *value index* (listed ÷ modelled). |
 | **Plain-English search** | "1 carat ideal cut under $6,000 best value" is parsed into filters and sorted by value. |
 | **Similar stones** | Nearest-neighbour discovery over the catalogue from any appraisal. |
-| **Assistant** | A grounded chat that answers questions on valuations, price drivers and deals using the live model and catalogue — interpreting short or casual input (even a bare budget like "6000") and offering quick-choice buttons so you're never stuck. It runs fully offline in the browser by default; when the API is deployed with a `GEMINI_API_KEY` server environment variable, it can also reply in the visitor's own language. No key is ever handled in the browser. |
+| **Assistant** | A grounded chat that answers questions on valuations, price drivers and deals using the live model and catalogue - interpreting short or casual input (even a bare budget like "6000") and offering quick-choice buttons so you're never stuck. It runs fully offline in the browser by default; when the API is deployed with a `GEMINI_API_KEY` server environment variable, it can also reply in the visitor's own language. No key is ever handled in the browser. |
 
 The web app runs the **exact production model client-side**. The trained XGBoost trees are
 exported to the browser, so the live demo needs no server and gives the same numbers as the API.
@@ -57,18 +57,18 @@ in [`notebooks/diamonds_analysis.ipynb`](notebooks/diamonds_analysis.ipynb) and 
 
 ```
 facet/
-├── ml/train.py              # one-shot training + artifact/browser export
+├── ml/train.py # one-shot training + artifact/browser export
 ├── backend/
-│   ├── app/                 # FastAPI service (model, schemas, routes)
-│   ├── artifacts/           # serialized model, metrics, metadata, SHAP
-│   ├── tests/               # pytest API suite
-│   └── Dockerfile
-├── docs/                    # static editorial dashboard (served by GitHub Pages)
-│   ├── index.html
-│   ├── assets/              # styles.css, app.js, model.js (in-browser scorer)
-│   └── data/                # model trees + scored sample (exported)
-├── notebooks/               # CRISP-DM analysis (live-defense notebook)
-└── data/diamonds.csv        # dataset
+│ ├── app/ # FastAPI service (model, schemas, routes)
+│ ├── artifacts/ # serialized model, metrics, metadata, SHAP
+│ ├── tests/ # pytest API suite
+│ └── Dockerfile
+├── docs/ # static editorial dashboard (served by GitHub Pages)
+│ ├── index.html
+│ ├── assets/ # styles.css, app.js, model.js (in-browser scorer)
+│ └── data/ # model trees + scored sample (exported)
+├── notebooks/ # CRISP-DM analysis (live-defense notebook)
+└── data/diamonds.csv # dataset
 ```
 
 ---
@@ -90,7 +90,7 @@ cd backend && uvicorn app.main:app --reload
 
 **Web app:**
 ```bash
-cd docs && python -m http.server 8080   # http://localhost:8080
+cd docs && python -m http.server 8080 # http://localhost:8080
 ```
 
 **Tests:**
@@ -108,14 +108,14 @@ Interactive docs at `/docs`. Core endpoints:
 |---|---|---|
 | `POST` | `/predict` | Fair value + 80% range for a diamond |
 | `POST` | `/explain` | Prediction + per-feature SHAP contributions |
-| `GET`  | `/deals` | Under-priced stones, ranked by value index |
+| `GET` | `/deals` | Under-priced stones, ranked by value index |
 | `POST` | `/search` | Natural-language catalogue search |
 | `POST` | `/similar` | Nearest stones to a given diamond |
-| `GET`  | `/meta` · `/health` | Model metadata/metrics · liveness |
+| `GET` | `/meta` · `/health` | Model metadata/metrics · liveness |
 
 ```bash
 curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" \
-  -d '{"carat":1.0,"cut":"Ideal","color":"F","clarity":"VS1","depth":61.5,"table":57}'
+ -d '{"carat":1.0,"cut":"Ideal","color":"F","clarity":"VS1","depth":61.5,"table":57}'
 # {"price":5091,"low":4541,"high":5707,"currency":"USD"}
 ```
 
