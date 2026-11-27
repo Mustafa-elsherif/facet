@@ -177,7 +177,7 @@ function localAnswer(text) {
 
   // On-topic but unmatched / ambiguous: ask a short clarifying question + buttons.
   return {
-    text: "I can help with that — what would you like to look at?",
+    text: "I can help with that. What would you like to look at?",
     choices: MENU,
   };
 }
@@ -226,10 +226,10 @@ function budgetAnswer(budget) {
   const lines = deals.length
     ? deals.map((x) => {
         const saving = x.predicted - x.price;
-        return `• ${x.carat.toFixed(2)} ct ${x.cut}, ${x.color}/${x.clarity} — listed ${usd(x.price)}, ` +
+        return `• ${x.carat.toFixed(2)} ct ${x.cut}, ${x.color}/${x.clarity}, listed ${usd(x.price)}, ` +
                `modelled ${usd(x.predicted)} (saving ${usd(saving)}, value index ${x.ratio.toFixed(2)})`;
       }).join("\n")
-    : "No clearly under-priced stones in that range in the current sample — try a higher budget.";
+    : "No clearly under-priced stones in that range in the current sample. Try a higher budget.";
   return {
     text: `${intro}\n${lines}\n\nThe Deal Finder section has more, with filters for budget, carat and cut.`,
     choices: [
@@ -281,7 +281,7 @@ function onTopic(s) {
 function helpText() {
   return (
     `I answer questions about Facet's diamond valuations using the real model and catalogue. ` +
-    `Pick one below, or just type — even a budget like "6000" works.`
+    `Pick one below, or just type. Even a budget like "6000" works.`
   );
 }
 
@@ -302,23 +302,89 @@ async function backendAnswer(text, hist) {
 }
 
 /* ============================================================
-   Language notice for the offline path (numbers stay exact)
+   Language. The Gemini backend answers fully in any language; here,
+   offline, the conversational replies are translated and the valuation
+   numbers (which are language neutral) stay exact from the model.
    ============================================================ */
-const NOTICE = {
-  ar: "أرد بالإنجليزية في هذا الوضع، والأرقام دقيقة من النموذج نفسه.",
-  es: "Respondo en inglés aquí; las cifras son exactas y vienen del modelo.",
-  fr: "Je réponds en anglais ici ; les chiffres sont exacts et viennent du modèle.",
-  de: "Ich antworte hier auf Englisch; die Zahlen stammen exakt aus dem Modell.",
-  pt: "Respondo em inglês aqui; os números são exatos e vêm do modelo.",
+const T = {
+  en: {
+    greeting: "I answer questions about Facet's diamond valuations using the real model and catalogue. Pick one below, or just type. Even a budget like 6000 works.",
+    offtopic: "I can only help with diamonds: their value, the four Cs, price drivers, the model, and deals. Pick one below to get going.",
+    lead: "",
+  },
+  ar: {
+    greeting: "أجيب عن أسئلتك حول تقييمات الماس في Facet باستخدام النموذج والكتالوج الحقيقيين. اختر من الأزرار بالأسفل، أو اكتب مباشرة. حتى ميزانية مثل 6000 تكفي.",
+    offtopic: "يمكنني المساعدة في الماس فقط: قيمته، ومعايير الجودة الأربعة، والعوامل المؤثرة في السعر، والنموذج، والعروض. اختر من الأسفل للبدء.",
+    lead: "إليك ما يوضحه النموذج:",
+  },
+  fr: {
+    greeting: "Je réponds à vos questions sur les estimations de diamants de Facet à partir du modèle et du catalogue réels. Choisissez ci-dessous, ou écrivez simplement. Même un budget comme 6000 suffit.",
+    offtopic: "Je peux seulement vous aider sur les diamants : leur valeur, les quatre C, les facteurs de prix, le modèle et les bonnes affaires. Choisissez ci-dessous pour commencer.",
+    lead: "Voici ce que montre le modèle :",
+  },
+  es: {
+    greeting: "Respondo preguntas sobre las valoraciones de diamantes de Facet con el modelo y el catálogo reales. Elige una opción abajo o escribe directamente. Incluso un presupuesto como 6000 sirve.",
+    offtopic: "Solo puedo ayudarte con diamantes: su valor, las cuatro C, los factores de precio, el modelo y las ofertas. Elige una opción abajo para empezar.",
+    lead: "Esto es lo que muestra el modelo:",
+  },
+  de: {
+    greeting: "Ich beantworte Fragen zu den Diamantbewertungen von Facet auf Basis des echten Modells und Katalogs. Wählen Sie unten eine Option oder schreiben Sie einfach. Schon ein Budget wie 6000 genügt.",
+    offtopic: "Ich kann nur bei Diamanten helfen: ihrem Wert, den vier C, den Preisfaktoren, dem Modell und den Angeboten. Wählen Sie unten eine Option, um zu starten.",
+    lead: "Das zeigt das Modell:",
+  },
+  pt: {
+    greeting: "Respondo a perguntas sobre as avaliações de diamantes do Facet usando o modelo e o catálogo reais. Escolha uma opção abaixo ou escreva diretamente. Até um orçamento como 6000 serve.",
+    offtopic: "Só posso ajudar com diamantes: o seu valor, os quatro C, os fatores de preço, o modelo e as ofertas. Escolha uma opção abaixo para começar.",
+    lead: "Isto é o que o modelo mostra:",
+  },
+  it: {
+    greeting: "Rispondo a domande sulle valutazioni dei diamanti di Facet usando il modello e il catalogo reali. Scegli qui sotto oppure scrivi direttamente. Va bene anche solo un budget come 6000.",
+    offtopic: "Posso aiutarti solo con i diamanti: il loro valore, le quattro C, i fattori di prezzo, il modello e le offerte. Scegli qui sotto per iniziare.",
+    lead: "Ecco cosa mostra il modello:",
+  },
+  ru: {
+    greeting: "Я отвечаю на вопросы об оценке бриллиантов в Facet на основе реальной модели и каталога. Выберите вариант ниже или просто напишите. Подойдёт даже бюджет вроде 6000.",
+    offtopic: "Я помогаю только с бриллиантами: их стоимость, четыре C, факторы цены, модель и выгодные предложения. Выберите вариант ниже, чтобы начать.",
+    lead: "Вот что показывает модель:",
+  },
+  zh: {
+    greeting: "我可以根据真实的模型和目录回答有关 Facet 钻石估价的问题。请在下方选择，或直接输入。即使只输入像 6000 这样的预算也可以。",
+    offtopic: "我只能帮助与钻石有关的问题：价值、4C、价格影响因素、模型以及优惠。请在下方选择开始。",
+    lead: "以下是模型的结果：",
+  },
+  ja: {
+    greeting: "Facet のダイヤモンド査定について、実際のモデルとカタログに基づいてお答えします。下から選ぶか、そのまま入力してください。6000 のような予算だけでも大丈夫です。",
+    offtopic: "お手伝いできるのはダイヤモンドに関することだけです。価値、4C、価格の要因、モデル、お得な情報など。下から選んで始めてください。",
+    lead: "モデルの結果は次のとおりです:",
+  },
+  hi: {
+    greeting: "मैं असली मॉडल और कैटलॉग के आधार पर Facet के हीरे के मूल्यांकन से जुड़े सवालों के जवाब देता हूं। नीचे से चुनें या सीधे लिखें। 6000 जैसा बजट भी काफी है।",
+    offtopic: "मैं केवल हीरों में मदद कर सकता हूं: उनका मूल्य, चार C, कीमत के कारक, मॉडल और बेहतरीन सौदे। शुरू करने के लिए नीचे से चुनें।",
+    lead: "मॉडल यह दिखाता है:",
+  },
 };
+function tr(lang, key) { return (T[lang] && T[lang][key] != null) ? T[lang][key] : T.en[key]; }
 function detectLang(text) {
   if (/[؀-ۿ]/.test(text)) return "ar";
+  if (/[Ѐ-ӿ]/.test(text)) return "ru";
+  if (/[가-힯]/.test(text)) return "ko";
+  if (/[぀-ヿ]/.test(text)) return "ja";
+  if (/[一-鿿]/.test(text)) return "zh";
+  if (/[ऀ-ॿ]/.test(text)) return "hi";
   const s = " " + text.toLowerCase() + " ";
-  if (/( el | la | qué | cuánto | vale | precio | diamante )/.test(s)) return "es";
-  if (/( le | combien | vaut | prix | diamant )/.test(s)) return "fr";
-  if (/( der | die | wie | viel | wert | preis | diamant )/.test(s)) return "de";
-  if (/( o | quanto | vale | preço | diamante )/.test(s)) return "pt";
-  return "en";
+  const hints = {
+    fr: [" le ", " la ", " les ", " combien ", " vaut ", " prix ", " diamant ", " quel ", " pour "],
+    es: [" el ", " la ", " qué ", " cuánto ", " vale ", " precio ", " diamante ", " para "],
+    de: [" der ", " die ", " wie ", " viel ", " wert ", " preis ", " diamant "],
+    pt: [" o ", " quanto ", " vale ", " preço ", " diamante ", " para "],
+    it: [" il ", " quanto ", " vale ", " prezzo ", " diamante ", " per "],
+  };
+  let best = "en", bestN = 0;
+  for (const [l, ws] of Object.entries(hints)) {
+    const n = ws.filter((w) => s.includes(w)).length;
+    if (n > bestN) { bestN = n; best = l; }
+  }
+  return best;
 }
 
 /* ============================================================
@@ -364,7 +430,7 @@ function wireUI() {
 function greet() {
   addMsg("assistant",
     "Hi. I'm the Facet assistant. Ask me what a diamond is worth, what drives its price, " +
-    "or where the best values are — I use the live model and catalogue for every answer.");
+    "or where the best values are. I use the live model and catalogue for every answer.");
   addChoices(MENU);
 }
 
@@ -407,16 +473,20 @@ async function send(text, displayText) {
 
 /** Offline answer, returned as { text, choices? } so it is never a dead end. */
 function localWithNotice(text) {
+  const lang = detectLang(text);
+  const s = text.toLowerCase().trim();
+  // A bare greeting or help request answers fully in the user's language.
+  if (RX.help.test(s) && !RX.valuation.test(s) && !RX.drivers.test(s) &&
+      !RX.deals.test(s) && !RX.model.test(s) && !RX.stats.test(s)) {
+    return { text: tr(lang, "greeting"), choices: MENU };
+  }
   const res = localAnswer(text);
   if (res.offTopic) {
-    return {
-      text: "I can only help with diamonds — their value, the four Cs, price drivers, the model, and deals. " +
-            "Pick one below to get going.",
-      choices: MENU,
-    };
+    return { text: tr(lang, "offtopic"), choices: MENU };
   }
-  const lang = detectLang(text);
-  const body = lang !== "en" && NOTICE[lang] ? NOTICE[lang] + "\n\n" + res.text : res.text;
+  // Grounded data answers open in the user's language; the figures stay exact.
+  const lead = lang !== "en" ? tr(lang, "lead") : "";
+  const body = lead ? lead + "\n\n" + res.text : res.text;
   return { text: body, choices: res.choices };
 }
 
