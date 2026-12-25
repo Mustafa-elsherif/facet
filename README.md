@@ -38,8 +38,12 @@ exported to the browser, so the live demo needs no server and gives the same num
 
 ## The model
 
+![How it works. 53,771 stones: Carat, cut, colour, clarity and proportions. Quality scales: Grades are put in the order that gemmologists use. XGBoost: Trained on the logarithm of the price. SHAP: What each attribute added or took away. Browser: The same trees run in the page, with an 80% range.](docs/diagrams/how-it-works.webp)
+
 A tuned **XGBoost regressor on `log(price)`**, with cut/colour/clarity ordinal-encoded on the
 GIA quality scale. Benchmarked honestly against a standardized Ridge baseline and explained with SHAP.
+
+![Little more than half the error of a linear model. Mean absolute error in dollars. Shorter is better.](docs/diagrams/results.webp)
 
 | Model | R² | MAE | RMSE | MAPE |
 |---|---|---|---|---|
